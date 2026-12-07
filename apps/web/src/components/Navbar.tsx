@@ -4,7 +4,7 @@ import { Pressable, View, useWindowDimensions } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { semester } from "../data/mock";
 import { useTheme } from "../theme";
-import { BookIcon, CalendarIcon, ChartIcon, GridIcon, SettingsIcon } from "./Icons";
+import { BookIcon, CalendarIcon, ChartIcon, GraduationCapIcon, GridIcon, SettingsIcon } from "./Icons";
 import { Logo } from "./Logo";
 import { ThemeToggle } from "./ThemeToggle";
 import { Text } from "./ui";
@@ -19,14 +19,25 @@ const items: Item[] = [
   { href: "/configuracoes", label: "Configurações", icon: SettingsIcon },
 ];
 
+const desktopItems: Item[] = [
+  { href: "/", label: "Visão geral", icon: GridIcon },
+  { href: "/disciplinas", label: "Disciplinas", icon: BookIcon },
+  { href: "/calendario", label: "Calendário", icon: CalendarIcon },
+  { href: "/notas", label: "Notas", icon: ChartIcon },
+  { href: "/curso", label: "Curso", icon: GraduationCapIcon },
+  { href: "/configuracoes", label: "Configurações", icon: SettingsIcon },
+];
+
 const isActive = (path: string, href: string) => (href === "/" ? path === "/" : path.startsWith(href));
 
 export function Brand() {
   return (
-    <View className="flex-row items-center gap-3">
-      <Logo size={22} />
-      <Text className="font-mono-bd text-lg tracking-tight text-ink">cronos</Text>
-    </View>
+    <Link href="/" asChild>
+      <Pressable accessibilityRole="link" accessibilityLabel="Ir para o início" className="flex-row items-center gap-3 active:opacity-70">
+        <Logo size={22} />
+        <Text className="font-mono-logo text-lg tracking-tight text-ink">cronos</Text>
+      </Pressable>
+    </Link>
   );
 }
 
@@ -42,16 +53,17 @@ export function TopNav() {
           <Brand />
         </View>
         <View className="flex-1 flex-row items-center gap-6">
-          {items.map((it) => {
+          {desktopItems.map((it) => {
             const active = isActive(path, it.href);
             return (
               <Link key={it.href} href={it.href as any} asChild>
                 <Pressable
                   accessibilityRole="link"
                   aria-current={active ? "page" : undefined}
-                  className="py-2"
+                  className="relative h-14 items-center justify-center"
                 >
-                  <Text className={`text-[14px] ${active ? "font-mono-sb text-ink" : "text-muted"}`}>{it.label}</Text>
+                  <Text className={`text-[14px] ${active ? "font-sans-sb text-ink" : "text-ink"}`}>{it.label}</Text>
+                  <View className={`absolute inset-x-0 bottom-0 h-0.5 rounded-full ${active ? "bg-accent" : "bg-transparent"}`} />
                 </Pressable>
               </Link>
             );

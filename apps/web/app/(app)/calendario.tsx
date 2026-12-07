@@ -12,14 +12,14 @@ const groups: { label: string; test: (e: AppEvent) => boolean }[] = [
 export default function Calendar() {
   return (
     <>
-      <PageTitle title="Calendário" subtitle="Provas, trabalhos e seminários em ordem de data" />
+      <PageTitle title="Calendário" />
       <View className="gap-6">
         {groups.map((g) => {
           const items = events.filter(g.test);
           if (items.length === 0) return null;
           return (
             <Card key={g.label} className="p-6">
-              <Text className="mb-2 text-sm font-mono-md text-ink">{g.label}</Text>
+              <Text className="mb-2 font-sans-sb text-sm text-ink">{g.label}</Text>
               <EventList items={items} />
             </Card>
           );

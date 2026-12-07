@@ -10,7 +10,7 @@ export default function SubjectDetail() {
   const subject = subjects.find((s) => s.id === id);
   const [n, setN] = useState(subject?.absences ?? 0);
 
-  if (!subject) return <Text className="text-sm text-muted">Disciplina não encontrada.</Text>;
+  if (!subject) return <Text className="text-sm text-ink">Disciplina não encontrada.</Text>;
 
   const limit = limitOf(subject);
   const tone = toneOf(n, limit);
@@ -30,22 +30,22 @@ export default function SubjectDetail() {
           <Text className="text-[13px] text-accent">Voltar para disciplinas</Text>
         </Pressable>
       </Link>
-      <PageTitle title={subject.name} subtitle={`${subject.professor}, ${subject.schedule}`} />
+      <PageTitle title={subject.name} />
 
       <View className="gap-6">
         <Card className="p-6">
-          <Text className="mb-4 text-sm font-mono-md text-ink">Faltas</Text>
+          <Text className="mb-4 font-sans-sb text-sm text-ink">Faltas</Text>
           <View className="mb-5 flex-row items-baseline gap-2">
             <Text className="font-mono-sb text-5xl text-ink">{n}</Text>
-            <Text className="text-lg text-muted">de {limit} permitidas</Text>
+            <Text className="text-lg text-ink">de {limit} permitidas</Text>
           </View>
           <Bar pct={(n / limit) * 100} tone={tone} />
-          <Text className={`mt-4 text-sm ${toneText[tone]}`}>{message}</Text>
-          <Text className="mt-1 text-[13px] text-muted">{rule}</Text>
+          <Text className={`mt-4 font-sans-md text-sm ${toneText[tone]}`}>{message}</Text>
+          <Text className="mt-1 text-[13px] text-ink">{rule}</Text>
 
           <View className="mt-6 flex-row gap-3">
             <Pressable onPress={() => setN(n + 1)} className="rounded-md bg-ink px-5 py-3 hover:opacity-90 active:opacity-80">
-              <Text className="text-[13px] font-mono-md text-bg">Registrar falta</Text>
+              <Text className="text-[13px] font-sans-md text-bg">Registrar falta</Text>
             </Pressable>
             <Pressable
               disabled={n === 0}
@@ -58,7 +58,7 @@ export default function SubjectDetail() {
         </Card>
 
         <Card className="p-6">
-          <Text className="mb-2 text-sm font-mono-md text-ink">Prazos</Text>
+          <Text className="mb-2 font-sans-sb text-sm text-ink">Prazos</Text>
           <EventList items={events.filter((e) => e.subjectId === subject.id)} />
         </Card>
       </View>

@@ -88,3 +88,11 @@ export const SettingsIcon = (p: IconProps) => (
     <Circle cx={15} cy={17} r={2.25} />
   </Base>
 );
+
+export const GraduationCapIcon = (p: IconProps) => (
+  <Base {...p}>
+    <Path d="M22 10 12 5 2 10l10 5 10-5Z" />
+    <Path d="M6 12.5V17c0 2 3 3 6 3s6-1 6-3v-4.5" />
+    <Line x1={22} y1={10} x2={22} y2={16} />
+  </Base>
+);

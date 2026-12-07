@@ -17,7 +17,7 @@ export const Field = forwardRef<InputRef, FieldProps>(function Field({ label, er
 
   return (
     <View className="gap-2">
-      <Text className="text-[13px] text-ink">{label}</Text>
+      <Text className="text-[13px] font-sans-md text-ink">{label}</Text>
       <View
         className={`flex-row items-center rounded-md border bg-surface ${error ? "border-danger" : focused ? "border-accent" : "border-line"}`}
         style={focused ? { outlineWidth: 2, outlineOffset: 1, outlineStyle: "solid", outlineColor: colors.accent } : undefined}
@@ -26,7 +26,7 @@ export const Field = forwardRef<InputRef, FieldProps>(function Field({ label, er
           ref={ref}
           aria-label={label}
           aria-invalid={error ? true : undefined}
-          className="flex-1 px-3 py-3 font-mono text-sm text-ink placeholder:text-muted"
+          className="flex-1 px-3 py-3 font-sans text-sm text-ink placeholder:text-muted"
           onFocus={(e) => {
             setFocused(true);
             onFocus?.(e);
@@ -68,7 +68,7 @@ export function Button({ label, onPress, loading, loadingLabel, variant = "prima
         primary ? "bg-ink hover:opacity-90 active:opacity-80" : "border border-line hover:bg-ink/5 active:bg-ink/10"
       } ${loading ? "opacity-60" : ""}`}
     >
-      <Text className={`text-sm font-mono-md ${primary ? "text-bg" : "text-ink"}`}>{loading && loadingLabel ? loadingLabel : label}</Text>
+      <Text className={`text-sm font-sans-md ${primary ? "text-bg" : "text-ink"}`}>{loading && loadingLabel ? loadingLabel : label}</Text>
     </Pressable>
   );
 }
@@ -76,7 +76,7 @@ export function Button({ label, onPress, loading, loadingLabel, variant = "prima
 export function PrototypeNotice({ children }: { children: ReactNode }) {
   return (
     <View className="rounded-md border border-dashed border-line px-4 py-3">
-      <Text className="text-[13px] leading-5 text-muted">{children}</Text>
+      <Text className="text-[13px] leading-5 text-ink">{children}</Text>
     </View>
   );
 }

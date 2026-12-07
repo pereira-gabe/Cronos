@@ -18,8 +18,8 @@ export default function Home() {
 
       <Card className="mb-6 p-6">
         <View className="mb-5 flex-row items-baseline justify-between">
-          <Text className="font-mono-sb text-[15px] text-ink">Semestre {semester.label}</Text>
-          <Text className="text-[13px] text-muted">
+          <Text className="font-sans-sb text-[15px] text-ink">Semestre {semester.label}</Text>
+          <Text className="text-[13px] text-ink">
             Semana {semester.current} de {semester.weeks}
           </Text>
         </View>
@@ -38,16 +38,18 @@ export default function Home() {
 
         <Link href="/disciplinas" asChild>
           <Pressable className="min-w-[260px] flex-1 basis-[320px]">
-            <Card className="h-full p-6">
+            <Card className="relative h-full p-6 pb-24">
               <SectionHeader title="Faltas" />
               <View>
-                {risky.map((s) => {
+                {Array.from({ length: 4 }, (_, i) => {
+                  const s = risky[i];
+                  if (!s) return <View key={`empty-${i}`} className="h-[56px]" />;
                   const limit = limitOf(s);
                   return (
-                    <View key={s.id} className="py-3">
+                    <View key={s.id} className="flex h-[56px] flex-col justify-center">
                       <View className="mb-1.5 flex-row justify-between gap-3">
-                        <Text className="flex-1 text-[14px] text-ink">{s.name}</Text>
-                        <Text className="font-mono text-[13px] text-muted">
+                        <Text className="flex-1 font-sans-md text-[14px] text-ink">{s.name}</Text>
+                        <Text className="font-mono text-[13px] text-ink">
                           {s.absences}/{limit}
                         </Text>
                       </View>
@@ -55,6 +57,9 @@ export default function Home() {
                     </View>
                   );
                 })}
+              </View>
+              <View className="absolute inset-x-6 bottom-6 items-center rounded-md bg-ink px-5 py-3">
+                <Text className="text-[13px] font-sans-md text-bg">Registrar falta</Text>
               </View>
             </Card>
           </Pressable>
@@ -66,7 +71,7 @@ export default function Home() {
           <Card className="p-6">
             <SectionHeader title="Progresso do curso" />
             <View className="flex-row items-baseline justify-between">
-              <Text className="font-mono text-[13px] text-muted">
+              <Text className="font-mono text-[13px] text-ink">
                 {course.done} de {course.total} créditos
               </Text>
               <Text className="font-mono-sb text-[15px] text-ink">{pct}%</Text>

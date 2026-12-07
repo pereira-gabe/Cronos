@@ -3,14 +3,14 @@ import { Pressable, Text as RNText, TextProps, View } from "react-native";
 import type { Tone } from "../data/mock";
 
 export function Text({ className = "", ...props }: TextProps) {
-  return <RNText {...props} className={/\bfont-mono/.test(className) ? className : `font-mono ${className}`} />;
+  return <RNText {...props} className={/\bfont-(mono|sans)/.test(className) ? className : `font-sans ${className}`} />;
 }
 
 export function PageTitle({ title, subtitle }: { title: string; subtitle?: string }) {
   return (
     <View className="mb-8">
-      <Text className="font-mono-sb text-[30px] leading-tight tracking-[-0.02em] text-ink">{title}</Text>
-      {subtitle ? <Text className="mt-1.5 text-[15px] text-muted">{subtitle}</Text> : null}
+      <Text className="font-sans-sb text-[30px] leading-tight tracking-[-0.02em] text-ink">{title}</Text>
+      {subtitle ? <Text className="mt-1.5 text-[15px] text-ink">{subtitle}</Text> : null}
     </View>
   );
 }
@@ -22,7 +22,7 @@ export function Card({ children, className = "" }: { children: ReactNode; classN
 export function SectionHeader({ title, right }: { title: string; right?: ReactNode }) {
   return (
     <View className="mb-3 flex-row items-baseline justify-between">
-      <Text className="font-mono-sb text-[17px] text-ink">{title}</Text>
+      <Text className="font-sans-sb text-[15px] text-ink">{title}</Text>
       {right ?? null}
     </View>
   );
@@ -44,7 +44,7 @@ export function Badge({ label }: { label: string }) {
   const isExam = label === "Prova";
   return (
     <View className={`rounded-md px-2 py-0.5 ${isExam ? "bg-accent/10" : "bg-line/60"}`}>
-      <Text className={`text-[11px] ${isExam ? "text-accent" : "text-muted"}`}>{label}</Text>
+      <Text className={`text-[11px] ${isExam ? "text-accent" : "text-ink"}`}>{label}</Text>
     </View>
   );
 }

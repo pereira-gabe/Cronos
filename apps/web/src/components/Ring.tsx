@@ -39,7 +39,7 @@ export function Ring({
       </Svg>
       <View className="items-center">
         <Text className="font-mono-sb text-[30px] leading-none tracking-[-0.02em] text-ink">{label}</Text>
-        {sublabel ? <Text className="mt-1 text-[12px] text-muted">{sublabel}</Text> : null}
+        {sublabel ? <Text className="mt-1 text-[12px] text-ink">{sublabel}</Text> : null}
       </View>
     </View>
   );

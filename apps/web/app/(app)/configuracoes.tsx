@@ -19,13 +19,13 @@ export default function Configuracoes() {
 
   return (
     <>
-      <PageTitle title="Configurações" subtitle="Seus dados e preferências" />
+      <PageTitle title="Configurações" />
 
       <Card className="mb-6 p-6">
         <SectionHeader title="Perfil" />
-        <Text className="text-[13px] text-muted">Nome</Text>
+        <Text className="text-[13px] text-ink">Nome</Text>
         <Text className="mb-4 mt-1 text-sm text-ink">{user?.name}</Text>
-        <Text className="text-[13px] text-muted">Email</Text>
+        <Text className="text-[13px] text-ink">Email</Text>
         <Text className="mt-1 text-sm text-ink">{user?.email}</Text>
       </Card>
 
@@ -34,8 +34,8 @@ export default function Configuracoes() {
         {notificationPrefs.map((p, i) => (
           <View key={p.id} className={`flex-row items-center gap-4 px-4 py-3.5 ${i > 0 ? "border-t border-line" : ""}`}>
             <View className="flex-1">
-              <Text className="text-[15px] text-ink">{p.label}</Text>
-              <Text className="mt-0.5 text-[13px] text-muted">{p.description}</Text>
+              <Text className="font-sans-md text-[15px] text-ink">{p.label}</Text>
+              <Text className="mt-0.5 text-[13px] text-ink">{p.description}</Text>
             </View>
             <Toggle value={prefs[p.id]} onChange={(v) => setPrefs((s) => ({ ...s, [p.id]: v }))} />
           </View>
@@ -48,15 +48,15 @@ export default function Configuracoes() {
           <View key={n.id} className={`flex-row items-center gap-3 px-4 py-3.5 ${i > 0 ? "border-t border-line" : ""}`}>
             <View className={`h-2 w-2 rounded-full ${n.tone}`} />
             <View className="flex-1">
-              <Text className="text-[14px] text-ink">{n.title}</Text>
-              <Text className="mt-0.5 text-[13px] text-muted">{n.detail}</Text>
+              <Text className="font-sans-md text-[14px] text-ink">{n.title}</Text>
+              <Text className="mt-0.5 text-[13px] text-ink">{n.detail}</Text>
             </View>
           </View>
         ))}
       </Card>
 
-      <Button variant="secondary" label="Sair" onPress={signOut} />
-      <Text className="text-center text-[11px] text-muted">Protótipo do frontend. Os dados exibidos são fictícios.</Text>
+      <Button variant="primary" label="Sair" onPress={signOut} />
+      <Text className="text-center text-[11px] text-ink">Protótipo. Os dados exibidos são fictícios.</Text>
     </>
   );
 }

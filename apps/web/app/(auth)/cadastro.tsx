@@ -45,8 +45,8 @@ export default function SignUp() {
       </View>
 
       <View className="gap-1">
-        <Text className="font-mono-sb text-2xl tracking-tight text-ink">Criar conta</Text>
-        <Text className="text-[13px] text-muted">Leva menos de um minuto. Só precisa de nome, email e senha.</Text>
+        <Text className="font-sans-sb text-2xl tracking-tight text-ink">Criar conta</Text>
+        <Text className="text-[13px] text-ink">Leva menos de um minuto. Só precisa de nome, email e senha.</Text>
       </View>
 
       <View className="gap-5">
@@ -123,10 +123,10 @@ export default function SignUp() {
       </View>
 
       <View className="flex-row justify-center gap-2">
-        <Text className="text-[13px] text-muted">Já tem conta?</Text>
+        <Text className="text-[13px] text-ink">Já tem conta?</Text>
         <Link href={"/login" as any} asChild>
           <Pressable accessibilityRole="link" hitSlop={8}>
-            <Text className="text-[13px] font-mono-md text-accent">Entrar</Text>
+            <Text className="text-[13px] font-sans-md text-accent">Entrar</Text>
           </Pressable>
         </Link>
       </View>

@@ -47,8 +47,8 @@ export default function Login() {
       </View>
 
       <View className="gap-1">
-        <Text className="font-mono-sb text-2xl tracking-tight text-ink">Entrar</Text>
-        <Text className="text-[13px] text-muted">Acesse suas disciplinas, prazos e faltas.</Text>
+        <Text className="font-sans-sb text-2xl tracking-tight text-ink">Entrar</Text>
+        <Text className="text-[13px] text-ink">Acesse suas disciplinas, prazos e faltas.</Text>
       </View>
 
       <View className="gap-5">
@@ -100,17 +100,17 @@ export default function Login() {
       </View>
 
       <View className="flex-row justify-center gap-2">
-        <Text className="text-[13px] text-muted">Ainda não tem conta?</Text>
+        <Text className="text-[13px] text-ink">Ainda não tem conta?</Text>
         <Link href={"/cadastro" as any} asChild>
           <Pressable accessibilityRole="link" hitSlop={8}>
-            <Text className="text-[13px] font-mono-md text-accent">Criar conta</Text>
+            <Text className="text-[13px] font-sans-md text-accent">Criar conta</Text>
           </Pressable>
         </Link>
       </View>
 
       <PrototypeNotice>
         Protótipo sem servidor. Para testar, entre com {DUMMY_USER.email} e a senha {DUMMY_USER.password}.{" "}
-        <Text onPress={fillDummy} accessibilityRole="button" className="text-[13px] font-mono-md text-accent">
+        <Text onPress={fillDummy} accessibilityRole="button" className="text-[13px] font-sans-md text-accent">
           Preencher
         </Text>
       </PrototypeNotice>

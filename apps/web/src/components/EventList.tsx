@@ -10,7 +10,7 @@ function when(days: number) {
 
 export function EventList({ items }: { items: AppEvent[] }) {
   if (items.length === 0) {
-    return <Text className="py-4 text-sm text-muted">Nenhum prazo cadastrado.</Text>;
+    return <Text className="py-4 text-sm text-ink">Nenhum prazo cadastrado.</Text>;
   }
   return (
     <View>
@@ -21,15 +21,15 @@ export function EventList({ items }: { items: AppEvent[] }) {
           <View key={e.id} className={`flex-row items-center gap-4 py-4 ${i > 0 ? "border-t border-line" : ""}`}>
             <View className="w-12 items-center">
               <Text className="font-mono-sb text-xl text-ink">{e.date.getDate()}</Text>
-              <Text className="text-[11px] text-muted">{month}</Text>
+              <Text className="text-[11px] uppercase tracking-wide text-ink">{month}</Text>
             </View>
             <View className="flex-1">
-              <Text className="text-sm text-ink">{e.title}</Text>
-              <Text className="text-[13px] text-muted">{subject?.name}</Text>
+              <Text className="font-sans-md text-sm text-ink">{e.title}</Text>
+              <Text className="text-[13px] text-ink">{subject?.name}</Text>
             </View>
             <View className="items-end gap-1">
               <Badge label={e.type} />
-              <Text className="text-[11px] text-muted">{when(e.days)}</Text>
+              <Text className="text-[12px] text-ink">{when(e.days)}</Text>
             </View>
           </View>
         );
