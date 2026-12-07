@@ -3,9 +3,8 @@
   <img src="apps/web/assets/logo/logo-dark.png#gh-dark-mode-only" alt="Cronos" width="200" />
 </p>
 
-# Cronos
 
-No momento o projeto encontra-se na fase de **prototipação de frontend** (web).
+> No momento o projeto encontra-se na fase de **prototipação de frontend** (web).
 
 ## Stack
 
