@@ -1,0 +1,12 @@
+{
+  "name": "cronos",
+  "private": true,
+  "description": "Cronos: faltas, provas, entregas e notas da faculdade em um só lugar",
+  "engines": { "node": ">=22.13.0" },
+  "scripts": {
+    "install:web": "npm --prefix apps/web ci",
+    "web": "npm --prefix apps/web run web",
+    "build": "npm --prefix apps/web run build",
+    "check": "npm --prefix apps/web run check"
+  }
+}

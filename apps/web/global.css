@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --c-bg: 244 242 236;
+    --c-surface: 255 255 255;
+    --c-ink: 35 36 38;
+    --c-muted: 142 142 147;
+    --c-line: 229 229 234;
+    --c-accent: 253 110 76;
+    --c-ok: 52 199 89;
+    --c-warn: 255 149 0;
+    --c-danger: 255 59 48;
+  }
+  .dark:root {
+    --c-bg: 18 20 24;
+    --c-surface: 28 28 30;
+    --c-ink: 232 230 224;
+    --c-muted: 152 152 157;
+    --c-line: 56 56 58;
+    --c-accent: 253 110 76;
+    --c-ok: 48 209 88;
+    --c-warn: 255 159 10;
+    --c-danger: 255 69 58;
+  }
+}

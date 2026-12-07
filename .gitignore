@@ -1,0 +1,28 @@
+# dependências
+node_modules/
+
+# Expo e builds
+.expo/
+dist/
+web-build/
+apps/cache/
+expo-env.d.ts
+*.tsbuildinfo
+
+# ambiente e segredos
+.env
+.env.*
+!.env.example
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# sistema e editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json

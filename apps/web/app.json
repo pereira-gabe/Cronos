@@ -1,0 +1,25 @@
+{
+  "expo": {
+    "name": "Cronos",
+    "slug": "cronos",
+    "scheme": "cronos",
+    "version": "0.1.0",
+    "orientation": "default",
+    "userInterfaceStyle": "automatic",
+    "plugins": [
+      "expo-router",
+      "expo-font"
+    ],
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./assets/favicon.png",
+      "name": "Cronos",
+      "shortName": "Cronos",
+      "backgroundColor": "#F4F2EC",
+      "themeColor": "#232426",
+      "lang": "pt-BR"
+    },
+    "description": "Faltas, provas, entregas e notas da faculdade em um só lugar."
+  }
+}
