@@ -47,4 +47,5 @@ apps/web
 ## CI/CD 
 
 `.github/workflows/ci.yml`: `npm ci`, typecheck, lint, `npm audit` e build web.
+
 `.github/workflows/cd.yml`: ausente nesta fase
