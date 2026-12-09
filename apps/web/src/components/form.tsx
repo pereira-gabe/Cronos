@@ -8,10 +8,11 @@ export type InputRef = ComponentRef<typeof TextInput>;
 type FieldProps = TextInputProps & {
   label: string;
   error?: string;
+  hint?: string;
   trailing?: ReactNode;
 };
 
-export const Field = forwardRef<InputRef, FieldProps>(function Field({ label, error, trailing, onFocus, onBlur, ...input }, ref) {
+export const Field = forwardRef<InputRef, FieldProps>(function Field({ label, error, hint, trailing, onFocus, onBlur, ...input }, ref) {
   const [focused, setFocused] = useState(false);
   const { colors } = useTheme();
 
@@ -43,6 +44,8 @@ export const Field = forwardRef<InputRef, FieldProps>(function Field({ label, er
         <Text role="alert" className="text-[13px] text-danger">
           {error}
         </Text>
+      ) : hint ? (
+        <Text className="text-[13px] text-ink">{hint}</Text>
       ) : null}
     </View>
   );

@@ -1,6 +1,7 @@
-import { ReactNode } from "react";
-import { Pressable, Text as RNText, TextProps, View } from "react-native";
+import { ReactNode, useEffect, useState } from "react";
+import { Animated, Easing, Platform, Pressable, Text as RNText, TextProps, View } from "react-native";
 import type { Tone } from "../data/mock";
+import { useReduceMotion } from "../motion";
 
 export function Text({ className = "", ...props }: TextProps) {
   return <RNText {...props} className={/\bfont-(mono|sans)/.test(className) ? className : `font-sans ${className}`} />;
@@ -50,12 +51,32 @@ export function Badge({ label }: { label: string }) {
 }
 
 export function Toggle({ value, onChange }: { value: boolean; onChange: (v: boolean) => void }) {
+  const reduce = useReduceMotion();
+  const [progress] = useState(() => new Animated.Value(value ? 1 : 0));
+
+  useEffect(() => {
+    if (reduce) {
+      progress.setValue(value ? 1 : 0);
+      return;
+    }
+    Animated.timing(progress, {
+      toValue: value ? 1 : 0,
+      duration: 180,
+      easing: Easing.out(Easing.cubic),
+      useNativeDriver: Platform.OS !== "web",
+    }).start();
+  }, [value, reduce, progress]);
+
+  const translateX = progress.interpolate({ inputRange: [0, 1], outputRange: [0, 20] });
+
   return (
     <Pressable
       onPress={() => onChange(!value)}
-      className={`h-[31px] w-[51px] flex-row items-center rounded-full p-[2px] ${value ? "justify-end bg-ok" : "justify-start bg-line"}`}
+      className={`h-[31px] w-[51px] rounded-full p-[2px] ${value ? "bg-ok" : "bg-line"}`}
     >
-      <View className="h-[27px] w-[27px] rounded-full bg-white shadow-sm" />
+      <Animated.View style={{ transform: [{ translateX }] }}>
+        <View className="h-[27px] w-[27px] rounded-full bg-white shadow-sm" />
+      </Animated.View>
     </Pressable>
   );
 }

@@ -5,11 +5,11 @@ import { Button } from "../../src/components/form";
 import { Card, PageTitle, SectionHeader, Text, Toggle } from "../../src/components/ui";
 import { notificationPrefs } from "../../src/data/mock";
 
-const recent = [
-  { id: "n1", title: "Prova de Álgebra Linear", detail: "Daqui a 2 dias", tone: "bg-danger" },
-  { id: "n2", title: "Faltas de Estruturas de Dados", detail: "5 de 7 — você está no limite", tone: "bg-warn" },
-  { id: "n3", title: "Lista de Cálculo II", detail: "Entrega em 3 dias", tone: "bg-accent" },
-];
+// const recent = [
+//   { id: "n1", title: "Prova de Álgebra Linear", detail: "Daqui a 2 dias", tone: "bg-danger" },
+//   { id: "n2", title: "Faltas de Estruturas de Dados", detail: "5 de 7 — você está no limite", tone: "bg-warn" },
+//   { id: "n3", title: "Lista de Cálculo II", detail: "Entrega em 3 dias", tone: "bg-accent" },
+// ];
 
 export default function Configuracoes() {
   const { user, signOut } = useAuth();
@@ -42,7 +42,7 @@ export default function Configuracoes() {
         ))}
       </Card>
 
-      <SectionHeader title="Recentes" />
+      {/* <SectionHeader title="Recentes" />
       <Card className="mb-6 p-2">
         {recent.map((n, i) => (
           <View key={n.id} className={`flex-row items-center gap-3 px-4 py-3.5 ${i > 0 ? "border-t border-line" : ""}`}>
@@ -53,10 +53,9 @@ export default function Configuracoes() {
             </View>
           </View>
         ))}
-      </Card>
+      </Card> */}
 
       <Button variant="primary" label="Sair" onPress={signOut} />
-      <Text className="text-center text-[11px] text-ink">Protótipo. Os dados exibidos são fictícios.</Text>
     </>
   );
 }

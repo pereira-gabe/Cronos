@@ -1,5 +1,6 @@
 import { View } from "react-native";
-import { AppEvent, subjects } from "../data/mock";
+import { AppEvent } from "../data/mock";
+import { useData } from "../data/store";
 import { Badge, Text } from "./ui";
 
 function when(days: number) {
@@ -9,6 +10,7 @@ function when(days: number) {
 }
 
 export function EventList({ items }: { items: AppEvent[] }) {
+  const { subjects } = useData();
   if (items.length === 0) {
     return <Text className="py-4 text-sm text-ink">Nenhum prazo cadastrado.</Text>;
   }

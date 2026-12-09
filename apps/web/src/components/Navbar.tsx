@@ -4,6 +4,7 @@ import { Pressable, View, useWindowDimensions } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { semester } from "../data/mock";
 import { useTheme } from "../theme";
+import { AddMenu } from "./AddMenu";
 import { BookIcon, CalendarIcon, ChartIcon, GraduationCapIcon, GridIcon, SettingsIcon } from "./Icons";
 import { Logo } from "./Logo";
 import { ThemeToggle } from "./ThemeToggle";
@@ -71,6 +72,7 @@ export function TopNav() {
         </View>
         <View className="flex-row items-center gap-5">
           {/* {showSemester ? <Text className="text-[11px] text-muted">Semestre {semester.label}</Text> : null} */}
+          <AddMenu variant="nav" />
           <ThemeToggle variant="icon" />
         </View>
       </View>

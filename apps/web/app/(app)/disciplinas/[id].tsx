@@ -1,17 +1,18 @@
 import { Link, useLocalSearchParams } from "expo-router";
-import { useState } from "react";
 import { Pressable, View } from "react-native";
 import { EventList } from "../../../src/components/EventList";
 import { Bar, Card, PageTitle, Text, toneText } from "../../../src/components/ui";
-import { events, limitOf, subjects, toneOf } from "../../../src/data/mock";
+import { limitOf, toneOf } from "../../../src/data/mock";
+import { useData } from "../../../src/data/store";
 
 export default function SubjectDetail() {
   const { id } = useLocalSearchParams<{ id: string }>();
+  const { subjects, events, addAbsences } = useData();
   const subject = subjects.find((s) => s.id === id);
-  const [n, setN] = useState(subject?.absences ?? 0);
 
   if (!subject) return <Text className="text-sm text-ink">Disciplina não encontrada.</Text>;
 
+  const n = subject.absences;
   const limit = limitOf(subject);
   const tone = toneOf(n, limit);
   const left = limit - n;
@@ -44,12 +45,12 @@ export default function SubjectDetail() {
           <Text className="mt-1 text-[13px] text-ink">{rule}</Text>
 
           <View className="mt-6 flex-row gap-3">
-            <Pressable onPress={() => setN(n + 1)} className="rounded-md bg-ink px-5 py-3 hover:opacity-90 active:opacity-80">
+            <Pressable onPress={() => addAbsences(subject.id, 1)} className="rounded-md bg-ink px-5 py-3 hover:opacity-90 active:opacity-80">
               <Text className="text-[13px] font-sans-md text-bg">Registrar falta</Text>
             </Pressable>
             <Pressable
               disabled={n === 0}
-              onPress={() => setN(n - 1)}
+              onPress={() => addAbsences(subject.id, -1)}
               className={`rounded-md border border-line px-5 py-3 hover:bg-ink/5 ${n === 0 ? "opacity-40" : ""}`}
             >
               <Text className="text-[13px] text-ink">Desfazer</Text>
@@ -58,7 +59,14 @@ export default function SubjectDetail() {
         </Card>
 
         <Card className="p-6">
-          <Text className="mb-2 font-sans-sb text-sm text-ink">Prazos</Text>
+          <View className="mb-2 flex-row items-baseline justify-between">
+            <Text className="font-sans-sb text-sm text-ink">Prazos</Text>
+            <Link href={`/novo/prazo?disciplina=${subject.id}` as any} asChild>
+              <Pressable accessibilityRole="link" hitSlop={8}>
+                <Text className="text-[13px] font-sans-md text-accent">Adicionar prazo</Text>
+              </Pressable>
+            </Link>
+          </View>
           <EventList items={events.filter((e) => e.subjectId === subject.id)} />
         </Card>
       </View>

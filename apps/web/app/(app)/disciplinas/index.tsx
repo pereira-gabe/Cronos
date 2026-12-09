@@ -1,9 +1,11 @@
 import { Link } from "expo-router";
 import { Pressable, View } from "react-native";
 import { Bar, Card, PageTitle, Text } from "../../../src/components/ui";
-import { limitOf, subjects, toneOf } from "../../../src/data/mock";
+import { limitOf, toneOf } from "../../../src/data/mock";
+import { useData } from "../../../src/data/store";
 
 export default function Subjects() {
+  const { subjects } = useData();
   return (
     <>
       <PageTitle title="Disciplinas" />

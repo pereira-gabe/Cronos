@@ -1,6 +1,8 @@
-import { View } from "react-native";
-import { Card, PageTitle, Text } from "../../src/components/ui";
-import { currentAverage, grades, neededFor, subjects } from "../../src/data/mock";
+import { useState } from "react";
+import { Pressable, View } from "react-native";
+import { Card, PageTitle, Text, toneText } from "../../src/components/ui";
+import { currentAverage, neededFor } from "../../src/data/mock";
+import { useData } from "../../src/data/store";
 
 const fmt = (v: number, digits = 1) => v.toFixed(digits).replace(".", ",");
 
@@ -13,6 +15,9 @@ function statusText(avg: number, target: number, needed: number | null, remainin
 }
 
 export default function Notas() {
+  const { subjects, grades } = useData();
+  const [openId, setOpenId] = useState<string | null>(null);
+
   const rows = subjects.map((sub) => {
     const g = grades.find((x) => x.subjectId === sub.id);
     if (!g) return null;
@@ -31,29 +36,49 @@ export default function Notas() {
         {rows.map(({ sub, g, avg, needed, remainingLabel }) => {
           const done = g.assessments.filter((a) => a.score !== undefined).length;
           const ok = avg >= sub.target;
+          const open = openId === sub.id;
           return (
             <Card key={sub.id} className="p-5">
-              <View className="flex-row items-start justify-between gap-4">
-                <View className="flex-1">
-                  <Text className="font-mono text-[12px] text-ink">{sub.code}</Text>
-                  <Text className="mt-0.5 font-sans-sb text-[16px] text-ink">{sub.name}</Text>
-                  <Text className="mt-1 text-[12px] leading-relaxed text-ink">
-                    {g.assessments.map((a, i) => (
-                      <Text key={a.label}>
-                        {i > 0 ? " · " : ""}
-                        {a.label} {a.score !== undefined ? fmt(a.score) : "—"}
-                        <Text className="text-ink"> ({Math.round(a.weight * 100)}%)</Text>
-                      </Text>
-                    ))}
-                  </Text>
+              <Pressable
+                accessibilityRole="button"
+                accessibilityState={{ expanded: open }}
+                onPress={() => setOpenId(open ? null : sub.id)}
+              >
+                <View className="flex-row items-start justify-between gap-4">
+                  <View className="flex-1">
+                    <Text className="font-mono text-[12px] text-ink">{sub.code}</Text>
+                    <Text className="mt-0.5 font-sans-sb text-[16px] text-ink">{sub.name}</Text>
+                  </View>
+                  <View className="items-end">
+                    <View className="flex-row items-baseline gap-1.5">
+                      <Text className="font-mono-bd text-[24px] leading-none tracking-tight text-ink">{fmt(avg)}</Text>
+                      <Text className="text-[13px] text-ink">{open ? "▾" : "▸"}</Text>
+                    </View>
+                    <Text className="mt-0.5 text-[12px] text-ink">
+                      {done}/{g.assessments.length} avaliações
+                    </Text>
+                  </View>
                 </View>
-                <View className="items-end">
-                  <Text className="font-mono-bd text-[24px] leading-none tracking-tight text-ink">{fmt(avg)}</Text>
-                  <Text className="mt-0.5 text-[12px] text-ink">
-                    {done}/{g.assessments.length} avaliações
-                  </Text>
+              </Pressable>
+
+              {open ? (
+                <View className="mt-3 border-t border-line pt-3">
+                  {g.assessments.map((a) => {
+                    const score = a.score;
+                    const tone = score !== undefined ? (score >= sub.target ? "ok" : score >= sub.target - 1 ? "warn" : "danger") : null;
+                    return (
+                      <View key={a.label} className="flex-row items-baseline gap-3 py-1.5">
+                        <Text className="flex-1 font-sans-md text-[13px] text-ink">{a.label}</Text>
+                        <Text className="w-14 text-right text-[12px] text-ink">{Math.round(a.weight * 100)}%</Text>
+                        <Text className={`w-12 text-right font-mono-sb text-[15px] ${tone ? toneText[tone] : "text-ink"}`}>
+                          {score !== undefined ? fmt(score) : "—"}
+                        </Text>
+                      </View>
+                    );
+                  })}
                 </View>
-              </View>
+              ) : null}
+
               <View className="mt-3 border-t border-line pt-3">
                 <Text className={`font-sans-md text-[13px] ${needed === null ? (ok ? "text-ok" : "text-danger") : needed <= 0 ? "text-ok" : "text-warn"}`}>
                   {statusText(avg, sub.target, needed, remainingLabel)}

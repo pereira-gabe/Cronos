@@ -1,11 +1,18 @@
 // FIXME(prototype): mock data for demonstration purposes
 
+export type Weekday = "seg" | "ter" | "qua" | "qui" | "sex" | "sab";
+
+export type ScheduleSlot = {
+  day: Weekday;
+  time: string;
+};
+
 export type Subject = {
   id: string;
   code: string;
   name: string;
   professor: string;
-  schedule: string;
+  schedule: ScheduleSlot[];
   credits: number;
   absences: number;
   customLimit?: number;
@@ -46,12 +53,12 @@ export const course = {
 };
 
 export const subjects: Subject[] = [
-  { id: "calc2", code: "MAT0112", name: "Cálculo II", professor: "Helena Martins", schedule: "Seg e qua, 8h", credits: 6, absences: 3, target: 6 },
-  { id: "ed", code: "COM0210", name: "Estruturas de Dados", professor: "Ricardo Faria", schedule: "Ter e qui, 10h", credits: 4, absences: 5, target: 6 },
-  { id: "bd", code: "COM0231", name: "Banco de Dados", professor: "Marina Duarte", schedule: "Qua, 14h", credits: 4, absences: 2, target: 6 },
-  { id: "al", code: "MAT0135", name: "Álgebra Linear", professor: "Paulo Nogueira", schedule: "Seg e sex, 10h", credits: 4, absences: 6, target: 6 },
-  { id: "es", code: "COM0302", name: "Engenharia de Software", professor: "Camila Reis", schedule: "Sex, 14h", credits: 2, absences: 1, target: 6 },
-  { id: "ing", code: "LET0020", name: "Inglês Instrumental", professor: "Daniel Souza", schedule: "Qui, 16h", credits: 2, absences: 0, customLimit: 5, target: 7 },
+  { id: "calc2", code: "MAT0112", name: "Cálculo II", professor: "Helena Martins", schedule: [{ day: "seg", time: "8h" }, { day: "qua", time: "8h" }], credits: 6, absences: 3, target: 6 },
+  { id: "ed", code: "COM0210", name: "Estruturas de Dados", professor: "Ricardo Faria", schedule: [{ day: "ter", time: "10h" }, { day: "qui", time: "10h" }], credits: 4, absences: 5, target: 6 },
+  { id: "bd", code: "COM0231", name: "Banco de Dados", professor: "Marina Duarte", schedule: [{ day: "qua", time: "14h" }], credits: 4, absences: 2, target: 6 },
+  { id: "al", code: "MAT0135", name: "Álgebra Linear", professor: "Paulo Nogueira", schedule: [{ day: "seg", time: "10h" }, { day: "sex", time: "14h" }], credits: 4, absences: 6, target: 6 },
+  { id: "es", code: "COM0302", name: "Engenharia de Software", professor: "Camila Reis", schedule: [{ day: "sex", time: "14h" }], credits: 2, absences: 1, target: 6 },
+  { id: "ing", code: "LET0020", name: "Inglês Instrumental", professor: "Daniel Souza", schedule: [{ day: "qui", time: "16h" }], credits: 2, absences: 0, customLimit: 5, target: 7 },
 ];
 
 export const limitOf = (s: Subject) => s.customLimit ?? 2 * s.credits - 1;
@@ -139,7 +146,6 @@ export const remainingSubjects: RemainingSubject[] = [
 export const notificationPrefs: NotificationPref[] = [
   { id: "prazos", label: "Prazos de provas e trabalhos", description: "Avisa antes de cada entrega e dia de prova.", enabled: true },
   { id: "faltas", label: "Limite de faltas", description: "Alerta ao se aproximar do limite de cada matéria.", enabled: true },
-  { id: "notas", label: "Notas publicadas", description: "Quando uma nova nota é lançada.", enabled: false },
   { id: "resumo", label: "Resumo semanal", description: "Um panorama da semana todo domingo à noite.", enabled: true },
 ];
 

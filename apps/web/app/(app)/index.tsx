@@ -1,11 +1,14 @@
 import { Link } from "expo-router";
 import { Pressable, View, useWindowDimensions } from "react-native";
 import { EventList } from "../../src/components/EventList";
+import { Schedule } from "../../src/components/Schedule";
 import { Timeline } from "../../src/components/Timeline";
 import { Bar, Card, PageTitle, SectionHeader, Text } from "../../src/components/ui";
-import { course, events, limitOf, semester, subjects, toneOf } from "../../src/data/mock";
+import { course, limitOf, semester, toneOf } from "../../src/data/mock";
+import { useData } from "../../src/data/store";
 
 export default function Home() {
+  const { subjects, events } = useData();
   const compact = useWindowDimensions().width < 768;
   const d = new Date().toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" });
   const subtitle = d.charAt(0).toUpperCase() + d.slice(1);
@@ -26,6 +29,15 @@ export default function Home() {
         <Timeline weeks={semester.weeks} current={semester.current} events={events} compact={compact} />
       </Card>
 
+      <Link href="/calendario?tab=horario" asChild>
+        <Pressable className="mb-6">
+          <Card className="p-6">
+            <SectionHeader title="Horário da semana" />
+            <Schedule subjects={subjects} compact={compact} />
+          </Card>
+        </Pressable>
+      </Link>
+
       <View className="flex-row flex-wrap gap-6">
         <Link href="/calendario" asChild>
           <Pressable className="min-w-[260px] flex-1 basis-[460px]">
@@ -36,34 +48,38 @@ export default function Home() {
           </Pressable>
         </Link>
 
-        <Link href="/disciplinas" asChild>
-          <Pressable className="min-w-[260px] flex-1 basis-[320px]">
-            <Card className="relative h-full p-6 pb-24">
-              <SectionHeader title="Faltas" />
-              <View>
-                {Array.from({ length: 4 }, (_, i) => {
-                  const s = risky[i];
-                  if (!s) return <View key={`empty-${i}`} className="h-[56px]" />;
-                  const limit = limitOf(s);
-                  return (
-                    <View key={s.id} className="flex h-[56px] flex-col justify-center">
-                      <View className="mb-1.5 flex-row justify-between gap-3">
-                        <Text className="flex-1 font-sans-md text-[14px] text-ink">{s.name}</Text>
-                        <Text className="font-mono text-[13px] text-ink">
-                          {s.absences}/{limit}
-                        </Text>
+        <View className="min-w-[260px] flex-1 basis-[320px]">
+          <Link href="/disciplinas" asChild>
+            <Pressable className="flex-1">
+              <Card className="flex-1 p-6 pb-24">
+                <SectionHeader title="Faltas" />
+                <View>
+                  {Array.from({ length: 4 }, (_, i) => {
+                    const s = risky[i];
+                    if (!s) return <View key={`empty-${i}`} className="h-[56px]" />;
+                    const limit = limitOf(s);
+                    return (
+                      <View key={s.id} className="flex h-[56px] flex-col justify-center">
+                        <View className="mb-1.5 flex-row justify-between gap-3">
+                          <Text className="flex-1 font-sans-md text-[14px] text-ink">{s.name}</Text>
+                          <Text className="font-mono text-[13px] text-ink">
+                            {s.absences}/{limit}
+                          </Text>
+                        </View>
+                        <Bar pct={(s.absences / limit) * 100} tone={toneOf(s.absences, limit)} />
                       </View>
-                      <Bar pct={(s.absences / limit) * 100} tone={toneOf(s.absences, limit)} />
-                    </View>
-                  );
-                })}
-              </View>
-              <View className="absolute inset-x-6 bottom-6 items-center rounded-md bg-ink px-5 py-3">
-                <Text className="text-[13px] font-sans-md text-bg">Registrar falta</Text>
-              </View>
-            </Card>
-          </Pressable>
-        </Link>
+                    );
+                  })}
+                </View>
+              </Card>
+            </Pressable>
+          </Link>
+          <Link href="/novo/falta" asChild>
+            <Pressable className="absolute inset-x-6 bottom-6 items-center rounded-md bg-ink px-5 py-3 hover:opacity-90 active:opacity-80">
+              <Text className="text-[13px] font-sans-md text-bg">Registrar falta</Text>
+            </Pressable>
+          </Link>
+        </View>
       </View>
 
       <Link href="/curso" asChild>

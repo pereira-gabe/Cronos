@@ -96,3 +96,24 @@ export const GraduationCapIcon = (p: IconProps) => (
     <Line x1={22} y1={10} x2={22} y2={16} />
   </Base>
 );
+
+export const PlusIcon = (p: IconProps) => (
+  <Base {...p}>
+    <Line x1={12} y1={5} x2={12} y2={19} />
+    <Line x1={5} y1={12} x2={19} y2={12} />
+  </Base>
+);
+
+export const MinusIcon = (p: IconProps) => (
+  <Base {...p}>
+    <Line x1={5} y1={12} x2={19} y2={12} />
+  </Base>
+);
+
+export const UserMinusIcon = (p: IconProps) => (
+  <Base {...p}>
+    <Circle cx={9} cy={8} r={4} />
+    <Path d="M2 21a7 7 0 0 1 14 0" />
+    <Line x1={17} y1={11} x2={23} y2={11} />
+  </Base>
+);
