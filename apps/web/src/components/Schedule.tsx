@@ -57,7 +57,7 @@ export function Schedule({ subjects, compact = false, list = false }: { subjects
     <View className="flex-row gap-2">
       {days.map((d) => (
         <View key={d.key} className="flex-1 gap-1.5">
-          <View className="items-center rounded-md bg-bg py-1.5">
+          <View className="items-center rounded-md bg-bg py-1.5 dark:bg-line">
             <Text className="font-sans-sb text-[11px] text-ink">{d.label}</Text>
           </View>
           {d.items.map((it, i) => (
