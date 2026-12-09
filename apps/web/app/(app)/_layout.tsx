@@ -9,7 +9,7 @@ import { ToastHost, ToastProvider } from "../../src/components/Toast";
 import { DataProvider } from "../../src/data/store";
 
 export default function AppLayout() {
-  const { user } = useAuth();
+  const { user, loading } = useAuth();
   const wide = useWindowDimensions().width >= 768;
   const path = usePathname();
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
@@ -17,6 +17,8 @@ export default function AppLayout() {
   useEffect(() => {
     scroll.current?.scrollTo({ y: 0, animated: false });
   }, [path]);
+
+  if (loading) return null;
 
   // FIXME(prototype): route guard only on the client. With a backend, the API validates the token on every request.
   if (!user) return <Redirect href="/login" />;

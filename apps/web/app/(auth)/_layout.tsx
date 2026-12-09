@@ -5,9 +5,10 @@ import { useAuth } from "../../src/auth/AuthProvider";
 import { ThemeToggle } from "../../src/components/ThemeToggle";
 
 export default function AuthLayout() {
-  const { user } = useAuth();
+  const { user, loading } = useAuth();
   const insets = useSafeAreaInsets();
 
+  if (loading) return null;
   if (user) return <Redirect href="/" />;
 
   return (

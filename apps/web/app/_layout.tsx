@@ -15,7 +15,7 @@ import { JetBrainsMono_700Bold } from "@expo-google-fonts/jetbrains-mono";
 import { useFonts } from "expo-font";
 import { Slot } from "expo-router";
 import { useColorScheme } from "nativewind";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { AuthProvider } from "../src/auth/AuthProvider";
 import { loadSavedScheme } from "../src/theme";
 
@@ -33,8 +33,12 @@ export default function Root() {
     JetBrainsMono_700Bold,
   });
 
+  const initialized = useRef(false);
+
   useEffect(() => {
-    setColorScheme(loadSavedScheme());
+    if (initialized.current) return;
+    initialized.current = true;
+    loadSavedScheme().then(setColorScheme);
   }, [setColorScheme]);
 
   if (!loaded) return null;

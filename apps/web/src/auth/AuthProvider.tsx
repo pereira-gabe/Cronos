@@ -1,4 +1,5 @@
-import { ReactNode, createContext, useCallback, useContext, useMemo, useState } from "react";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { ReactNode, createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { DUMMY_USER } from "./dummy";
 import { normalizeEmail } from "./validate";
 
@@ -11,6 +12,7 @@ export type AuthResult = { ok: true } | { ok: false; error: string };
 
 type AuthContextValue = {
   user: User | null;
+  loading: boolean;
   signIn: (email: string, password: string) => Promise<AuthResult>;
   signUp: (name: string, email: string, password: string) => Promise<AuthResult>;
   signOut: () => void;
@@ -20,9 +22,9 @@ const SESSION_KEY = "cronos-session";
 
 // FIXME(prototype): session in localStorage with only name and email (never the password).
 // In production the session comes from the backend (httpOnly cookie or JWT), not from localStorage.
-function readSession(): User | null {
+async function readSession(): Promise<User | null> {
   try {
-    const raw = localStorage.getItem(SESSION_KEY);
+    const raw = await AsyncStorage.getItem(SESSION_KEY);
     if (!raw) return null;
     const data = JSON.parse(raw) as Partial<User>;
     return typeof data.name === "string" && typeof data.email === "string" ? { name: data.name, email: data.email } : null;
@@ -32,10 +34,8 @@ function readSession(): User | null {
 }
 
 function writeSession(user: User | null) {
-  try {
-    if (user) localStorage.setItem(SESSION_KEY, JSON.stringify(user));
-    else localStorage.removeItem(SESSION_KEY);
-  } catch {}
+  if (user) AsyncStorage.setItem(SESSION_KEY, JSON.stringify(user)).catch(() => {});
+  else AsyncStorage.removeItem(SESSION_KEY).catch(() => {});
 }
 
 // FIXME(prototype): created accounts only live in this tab's memory and disappear on page reload.
@@ -47,7 +47,21 @@ const fakeLatency = () => new Promise<void>((resolve) => setTimeout(resolve, 450
 const AuthContext = createContext<AuthContextValue | null>(null);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<User | null>(readSession);
+  const [user, setUser] = useState<User | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    let mounted = true;
+    readSession().then((u) => {
+      if (mounted) {
+        setUser(u);
+        setLoading(false);
+      }
+    });
+    return () => {
+      mounted = false;
+    };
+  }, []);
 
   const start = useCallback((next: User) => {
     writeSession(next);
@@ -93,7 +107,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUser(null);
   }, []);
 
-  const value = useMemo(() => ({ user, signIn, signUp, signOut }), [user, signIn, signUp, signOut]);
+  const value = useMemo(() => ({ user, loading, signIn, signUp, signOut }), [user, loading, signIn, signUp, signOut]);
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 

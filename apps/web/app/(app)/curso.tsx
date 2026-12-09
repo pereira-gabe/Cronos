@@ -43,7 +43,7 @@ export default function Curso() {
 
       <SectionHeader title="Próximos semestres" />
       <Card className="p-6">
-        <Text className="text-[15px] text-ink">Em desenvolvimento.</Text>
+        <Text className="text-[15px] text-ink">Funcionalidade em desenvolvimento.</Text>
       </Card>
     </>
   );

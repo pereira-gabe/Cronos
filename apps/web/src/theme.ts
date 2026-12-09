@@ -1,3 +1,4 @@
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useColorScheme } from "nativewind";
 import { useCallback } from "react";
 
@@ -30,9 +31,9 @@ export const brand = {
   dark: { ink: "#e8e6e0", accent: "#fd6e4c" },
 } as const;
 
-export function loadSavedScheme(): Scheme {
+export async function loadSavedScheme(): Promise<Scheme> {
   try {
-    return localStorage.getItem(STORAGE_KEY) === "dark" ? "dark" : "light";
+    return (await AsyncStorage.getItem(STORAGE_KEY)) === "dark" ? "dark" : "light";
   } catch {
     return "light";
   }
@@ -45,9 +46,7 @@ export function useTheme() {
   const setScheme = useCallback(
     (next: Scheme) => {
       setColorScheme(next);
-      try {
-        localStorage.setItem(STORAGE_KEY, next);
-      } catch {}
+      AsyncStorage.setItem(STORAGE_KEY, next).catch(() => {});
     },
     [setColorScheme],
   );

@@ -38,10 +38,10 @@ export default function Home() {
         </Pressable>
       </Link>
 
-      <View className="flex-row flex-wrap gap-6">
+      <View className="flex-row flex-wrap items-start gap-6">
         <Link href="/calendario" asChild>
           <Pressable className="min-w-[260px] flex-1 basis-[460px]">
-            <Card className="h-full p-6">
+            <Card className="p-6">
               <SectionHeader title="Próximos prazos" />
               <EventList items={events.slice(0, 4)} />
             </Card>
@@ -50,8 +50,8 @@ export default function Home() {
 
         <View className="min-w-[260px] flex-1 basis-[320px]">
           <Link href="/disciplinas" asChild>
-            <Pressable className="flex-1">
-              <Card className="flex-1 p-6 pb-24">
+            <Pressable>
+              <Card className="p-6 pb-24">
                 <SectionHeader title="Faltas" />
                 <View>
                   {Array.from({ length: 4 }, (_, i) => {
